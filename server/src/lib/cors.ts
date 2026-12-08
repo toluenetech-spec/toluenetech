@@ -14,7 +14,21 @@ import type { Context, Next } from 'hono';
  * origin simple/non-preflighted requests.
  */
 
-const DEFAULT_PROD = 'https://toluenetech.com,https://www.toluenetech.com';
+/**
+ * All public frontends that may call this Worker. Wildcards ('*.vercel.app')
+ * match preview deployments so staging never has to update this list.
+ * Keep this in sync with any custom domains added in Vercel.
+ */
+const DEFAULT_PROD = [
+  'https://toluenetech.name.ng',
+  'https://www.toluenetech.name.ng',
+  'https://toluene-tech.vercel.app',
+  'https://toluene-tech-git-arena-01a09826-toluenetech-toluenetech.vercel.app',
+  'https://*.vercel.app',
+  // Legacy / future custom domains
+  'https://toluenetech.com',
+  'https://www.toluenetech.com',
+].join(',');
 const DEFAULT_DEV = 'http://localhost:5173,http://127.0.0.1:5173';
 
 export function resolveAllowedOrigins(allowed?: string, isDev = false): string[] {

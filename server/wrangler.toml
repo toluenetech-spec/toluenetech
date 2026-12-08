@@ -23,7 +23,7 @@ preview_bucket_name = "toluenetech-assets-dev"
 [vars]
 ENVIRONMENT = "production"
 R2_PUBLIC_URL = "https://pub-3ba2d6d48fc941ae93a9328a913b8b85.r2.dev"
-CORS_ORIGIN = "http://localhost:5173,https://curious-sprinkles-59674e.netlify.app,https://toluenetech.com,https://www.toluenetech.com,https://toluenetech.name.ng,https://www.toluenetech.name.ng,https://*.netlify.app,https://*.pages.dev"
+CORS_ORIGIN = "http://localhost:5173,https://toluenetech.name.ng,https://www.toluenetech.name.ng,https://toluenetech.com,https://www.toluenetech.com,https://toluene-tech.vercel.app,https://*.vercel.app,https://*.netlify.app,https://*.pages.dev"
 ASSISTANT_SECRET = "00d40a3066b3c508631b9b45cfc580a5cc262358f4213a3df0eb54a7499aa94a"
 
 # ----- Staging environment -----
@@ -33,7 +33,7 @@ name = "toluene-tech-api-staging"
 [env.staging.vars]
 ENVIRONMENT = "staging"
 R2_PUBLIC_URL = "https://pub-3ba2d6d48fc941ae93a9328a913b8b85.r2.dev"
-CORS_ORIGIN = "http://localhost:5173,https://*.pages.dev,https://*.netlify.app,https://*.vercel.app"
+CORS_ORIGIN = "http://localhost:5173,https://toluenetech.name.ng,https://www.toluenetech.name.ng,https://toluenetech.com,https://www.toluenetech.com,https://*.pages.dev,https://*.netlify.app,https://*.vercel.app"
 ASSISTANT_SECRET = "00d40a3066b3c508631b9b45cfc580a5cc262358f4213a3df0eb54a7499aa94a"
 
 [[env.staging.r2_buckets]]
