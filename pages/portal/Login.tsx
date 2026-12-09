@@ -47,15 +47,8 @@ const PortalLogin: React.FC = () => {
           </button>
         </div>
 
-        <div className="mt-6 rounded-xl border border-dashed border-slate-300 bg-slate-50 p-3 text-xs text-slate-600 dark:border-white/10 dark:bg-slate-900/50 dark:text-slate-400">
-          <p className="font-semibold text-slate-700 dark:text-slate-200">Demo credentials</p>
-          <p className="mt-1">Email: <code className="rounded bg-white px-1 dark:bg-slate-800">demo@toluenetech.com</code></p>
-          <p>Access code: <code className="rounded bg-white px-1 dark:bg-slate-800">DEMO-2026</code></p>
-          <button type="button" onClick={() => { setEmail('demo@toluenetech.com'); setCode('DEMO-2026'); setErr(''); }} className="mt-2 text-brand-500 hover:underline">Auto-fill demo</button>
-        </div>
-
-        <p className="mt-4 text-center text-xs text-slate-500 dark:text-slate-400">
-          Need access? <a href="/contact" className="text-brand-500 hover:underline">Contact Toluene Tech</a>.
+        <p className="mt-6 text-center text-xs text-slate-500 dark:text-slate-400">
+          Client access is issued on project kickoff. Need access? <a href="/contact" className="text-brand-500 hover:underline">Contact Toluene Tech</a>.
         </p>
         <div className="mt-4 text-center">
           <a href="/" className="text-xs text-slate-500 hover:underline dark:text-slate-400">← Back to website</a>

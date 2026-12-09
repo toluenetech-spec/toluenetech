@@ -92,7 +92,8 @@ const Contact: React.FC = () => {
   return (
     <div className="pt-12 pb-24 min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading title="Get In Touch" subtitle="Start A Project" />
+        <h1 className="sr-only">Contact Toluene Tech</h1>
+        <SectionHeading title="Get in touch" subtitle="Start a project" />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Info */}
@@ -107,9 +108,9 @@ const Contact: React.FC = () => {
               <div className="flex items-start gap-4">
                 <div className="bg-white dark:bg-slate-800 p-3 rounded-lg shadow-sm"><Mail className="h-6 w-6 text-brand-600 dark:text-brand-400" /></div>
                 <div>
-                  <h4 className="font-bold text-slate-900 dark:text-white">Email Us</h4>
+                  <h4 className="font-bold text-slate-900 dark:text-white">Email</h4>
                   <a href={emailLink} className="text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">{socialLinks.email}</a>
-                  <p className="text-slate-500 dark:text-slate-400 text-sm">Response within 2 hours</p>
+                  <p className="text-slate-500 dark:text-slate-400 text-sm">Replies within one business day</p>
                 </div>
               </div>
 

@@ -111,6 +111,9 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+/* Prevent one-word orphans on headings */
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
 body {
   margin: 0; overflow-x: hidden; background: var(--bg); color: var(--ink);
   font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -374,6 +377,13 @@ button[class*="bg-gradient-to-r"]:not([class*="px-"]):not([class*="py-"]):hover 
 /* Remove translate-y hovers */
 [class*="hover:-translate-y"]:hover { transform: none !important; }
 
+/* Mobile: 14px body floor, 44px tap-target minimum */
+@media (max-width: 640px) {
+  html { font-size: 15px; }
+  button, a[role="button"], .tt-btn { min-height: 44px; }
+  nav button[aria-label] { min-width: 44px; min-height: 44px; }
+}
+
 /* Custom selection */
 ::selection { background: var(--brand-accent); color: #fff; }
 
@@ -398,13 +408,18 @@ button[class*="bg-gradient-to-r"]:not([class*="px-"]):not([class*="py-"]):hover 
 :root { color-scheme: light; }
 .dark { color-scheme: dark; }
 
-/* Muted body text */
+/* Muted body text — WCAG AA minimum 4.5:1 contrast.
+   #94a3b8 on #05060f = 6.4:1 (safe); lighter tints for larger text only. */
 .dark .text-slate-400 { color: #94a3b8 !important; }
 .dark .text-slate-500 { color: #94a3b8 !important; }
 .dark .text-slate-600 { color: #cbd5e1 !important; }
 .dark .text-slate-700,
 .dark .text-slate-800,
 .dark .text-slate-900 { color: #e2e8f0 !important; }
+/* Footer body text — bump to meet AA on dark bg (#94a3b8) */
+footer .text-slate-500 { color: var(--muted); }
+.dark footer .text-slate-400,
+.dark footer .text-slate-500 { color: #94a3b8 !important; }
 
 /* Muted borders (e.g. border-slate-200/300 separators) */
 .dark .border-slate-100,

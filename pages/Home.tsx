@@ -48,11 +48,11 @@ const Home: React.FC = () => {
 
           <Reveal delay={0.3}>
             <div className="mt-9 flex flex-wrap items-center gap-3">
-              <GlowButton to="/start-project">Start a project <ArrowRight className="h-4 w-4" /></GlowButton>
+              <GlowButton to="/start-project">Start a Project <ArrowRight className="h-4 w-4" /></GlowButton>
               <GlowButton to="/portfolio" variant="ghost">See selected work</GlowButton>
-              <span className="hidden text-sm text-slate-500 sm:inline">·</span>
+              <span className="hidden text-sm text-slate-400 sm:inline">·</span>
               <a href={whatsappLink} target="_blank" rel="noreferrer" className="text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white">
-                Or chat on WhatsApp →
+                Chat on WhatsApp
               </a>
             </div>
           </Reveal>
@@ -60,12 +60,11 @@ const Home: React.FC = () => {
           <Reveal delay={0.4}>
             <div className="mt-14 border-t border-slate-200 pt-8 dark:border-slate-800">
               <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">Working with</p>
-              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-slate-500">
+              <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm font-medium text-slate-500 dark:text-slate-400">
                 <span>Early-stage startups</span>
                 <span>Service businesses</span>
-                <span>Founders & operators</span>
+                <span>Founders &amp; operators</span>
               </div>
-              <p className="mt-2 text-xs text-slate-400">Client logos are not listed publicly without explicit permission — case studies are added with sign-off.</p>
             </div>
           </Reveal>
         </div>
@@ -254,7 +253,7 @@ const Home: React.FC = () => {
           <div className="border-t border-slate-200 pt-12 dark:border-slate-800">
             <h2 className="font-display text-3xl font-bold tracking-tight text-slate-900 dark:text-white md:text-4xl">Tell us about the project.</h2>
             <p className="mt-4 max-w-2xl text-slate-600 dark:text-slate-400">
-              Share a few lines about what you're building. We reply personally within one business day with either a next step or a referral to someone better suited.
+              Share a few lines about what you're building. We reply personally within one business day.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <GlowButton to="/start-project">Start a project <ArrowRight className="h-4 w-4" /></GlowButton>

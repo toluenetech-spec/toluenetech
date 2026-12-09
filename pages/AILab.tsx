@@ -123,7 +123,7 @@ const AILab: React.FC = () => {
       <PageHero
         eyebrow="AI Lab"
         title="Plan. Advise. Analyze. Live."
-        subtitle="Three production-grade AI tools powered by Tolesh's real model pipeline (DeepSeek V4 Flash, MiniMax M2.7, GLM-5.3-Flash fallback). No demo mode — every response is generated live."
+        subtitle="Three production-grade AI tools wired to live models — every response is generated in real time. No pre-canned demos."
       />
 
       <Reveal>
@@ -227,7 +227,7 @@ const AILab: React.FC = () => {
               </div>
               {response.usedFallback && (
                 <p className="text-[11px] text-amber-600 dark:text-amber-400">
-                  Note: the primary model was busy, so this response came from our fallback model.
+                  Note: the primary model was busy, so this response came from a backup model.
                 </p>
               )}
             </div>

@@ -61,7 +61,7 @@ const NotificationBanner: React.FC = () => {
         >
           <div className="tt-glass relative flex items-start gap-3 overflow-hidden rounded-2xl p-4 shadow-card">
             <div className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand-500 to-brand-300" />
-            <button onClick={() => setIsVisible(false)} className="absolute right-2 top-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+            <button onClick={() => setIsVisible(false)} aria-label="Dismiss notification" className="absolute right-2 top-2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
               <X className="h-4 w-4" />
             </button>
             <div className="shrink-0 rounded-full bg-brand-500/15 p-2">
@@ -102,10 +102,15 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
     window.scrollTo(0, 0);
   }, [location.pathname]);
 
+  // Lock body scroll when mobile menu is open
+  useEffect(() => {
+    document.body.style.overflow = isMenuOpen ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [isMenuOpen]);
+
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'Services', path: '/services' },
-    { name: 'Solutions', path: '/solutions' },
     { name: 'Work', path: '/portfolio' },
     { name: 'Process', path: '/process' },
     { name: 'AI Lab', path: '/ai-lab' },
@@ -189,7 +194,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               <button onClick={toggleTheme} className="rounded-full p-2 text-slate-600 dark:text-slate-300">
                 {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
               </button>
-              <button className="rounded-full p-2 text-slate-600 dark:text-slate-300" onClick={() => setIsMenuOpen(!isMenuOpen)}>
+              <button aria-label={isMenuOpen ? 'Close menu' : 'Open menu'} className="rounded-full p-2 text-slate-600 dark:text-slate-300" onClick={() => setIsMenuOpen(!isMenuOpen)}>
                 {isMenuOpen ? <X /> : <Menu />}
               </button>
             </div>
@@ -198,12 +203,18 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
         <AnimatePresence>
           {isMenuOpen && (
-            <motion.div
-              initial={{ opacity: 0, y: -10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              className="mx-4 mt-2 md:hidden"
-            >
+            <>
+              <motion.div
+                initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+                onClick={() => setIsMenuOpen(false)}
+                className="fixed inset-0 z-30 bg-black/40 md:hidden"
+              />
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                className="relative z-40 mx-4 mt-2 md:hidden"
+              >
               <div className="tt-glass rounded-2xl p-4 shadow-card">
                 <div className="flex flex-col gap-1">
                   {navLinks.map(link => (
@@ -227,7 +238,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+              </motion.div>
+            </>
           )}
         </AnimatePresence>
       </header>
@@ -247,7 +259,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <div>
               <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white">Have an idea? Start a project.</h3>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                Tell us what you're building — from websites and apps to AI-powered products. We reply within 2 hours.
+                Tell us what you're building — websites, apps, brand design or AI-powered products. We reply within one business day.
               </p>
             </div>
             <div className="flex gap-3">
@@ -257,7 +269,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-10 md:grid-cols-6">
+          <div className="grid grid-cols-2 gap-8 sm:gap-10 md:grid-cols-4">
             <div className="col-span-2 space-y-4">
               <div className="flex items-center gap-2 text-white">
                 <Logo className="h-8 w-auto" />
@@ -268,7 +280,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               </p>
               <div className="flex gap-3 pt-2">
                 {socialList.map(({ key, href, Icon }) => (
-                  <a key={key} href={href} target="_blank" rel="noopener noreferrer"
+                  <a key={key} href={href} target="_blank" rel="noopener noreferrer" aria-label={key}
                     className="rounded-full bg-slate-200/60 p-2.5 text-slate-500 transition-all hover:-translate-y-1 hover:bg-brand-500 hover:text-white dark:bg-white/5 dark:text-slate-400">
                     <Icon className="h-4 w-4" />
                   </a>
@@ -281,36 +293,23 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               <ul className="space-y-2.5 text-sm text-slate-500 dark:text-slate-400">
                 <li><Link to="/" className="hover:text-brand-500">Home</Link></li>
                 <li><Link to="/services" className="hover:text-brand-500">Services</Link></li>
-                <li><Link to="/solutions" className="hover:text-brand-500">Solutions</Link></li>
                 <li><Link to="/portfolio" className="hover:text-brand-500">Work</Link></li>
+                <li><Link to="/process" className="hover:text-brand-500">Process</Link></li>
                 <li><Link to="/ai-lab" className="inline-flex items-center gap-1 hover:text-brand-500">AI Lab <BrainCircuit className="h-3 w-3" /></Link></li>
-                <li><Link to="/products" className="hover:text-brand-500">Products</Link></li>
-                <li><Link to="/insights" className="hover:text-brand-500">Insights</Link></li>
+                <li><Link to="/about" className="hover:text-brand-500">About</Link></li>
+                <li><Link to="/faq" className="hover:text-brand-500">FAQ</Link></li>
               </ul>
             </div>
 
             <div>
               <h3 className="mb-4 font-semibold text-slate-900 dark:text-white">Services</h3>
               <ul className="space-y-2.5 text-sm text-slate-500 dark:text-slate-400">
-                <li><Link to="/services/web-design" className="hover:text-brand-500">Web</Link></li>
-                <li><Link to="/services/app-development" className="hover:text-brand-500">Apps</Link></li>
-                <li><Link to="/services/ui-ux-design" className="hover:text-brand-500">UI/UX</Link></li>
-                <li><Link to="/services/graphic-design" className="hover:text-brand-500">Design</Link></li>
-                <li><Link to="/services/video-editing" className="hover:text-brand-500">Video</Link></li>
+                <li><Link to="/services/web-design" className="hover:text-brand-500">Web Design</Link></li>
+                <li><Link to="/services/app-development" className="hover:text-brand-500">App Development</Link></li>
+                <li><Link to="/services/ui-ux-design" className="hover:text-brand-500">UI/UX Design</Link></li>
+                <li><Link to="/services/graphic-design" className="hover:text-brand-500">Brand Design</Link></li>
+                <li><Link to="/services/video-editing" className="hover:text-brand-500">Video Editing</Link></li>
                 <li><Link to="/services/ai-integration" className="hover:text-brand-500">AI &amp; Automation</Link></li>
-              </ul>
-            </div>
-
-            <div>
-              <h3 className="mb-4 font-semibold text-slate-900 dark:text-white">Company</h3>
-              <ul className="space-y-2.5 text-sm text-slate-500 dark:text-slate-400">
-                <li><Link to="/about" className="hover:text-brand-500">About</Link></li>
-                <li><Link to="/process" className="hover:text-brand-500">Process</Link></li>
-                <li><Link to="/technology" className="hover:text-brand-500">Technology</Link></li>
-                <li><Link to="/pricing" className="hover:text-brand-500">Pricing</Link></li>
-                <li><Link to="/testimonials" className="hover:text-brand-500">Testimonials</Link></li>
-                <li><Link to="/faq" className="hover:text-brand-500">FAQ</Link></li>
-                <li><Link to="/estimate" className="hover:text-brand-500">Estimate</Link></li>
               </ul>
             </div>
 
@@ -318,9 +317,9 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
               <h3 className="mb-4 font-semibold text-slate-900 dark:text-white">Contact</h3>
               <ul className="space-y-3 text-sm text-slate-500 dark:text-slate-400">
                 <li className="flex items-center gap-2"><Mail className="h-4 w-4 text-brand-500" /><a href={`mailto:${socialLinks.email}`} className="hover:text-brand-500">{socialLinks.email}</a></li>
-                <li className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-brand-500" /><a href={whatsappFooterLink} target="_blank" rel="noreferrer" className="hover:text-brand-500">+{socialLinks.whatsapp}</a></li>
+                <li className="flex items-center gap-2"><MessageCircle className="h-4 w-4 text-brand-500" /><a href={`tel:+${socialLinks.whatsapp}`} className="hover:text-brand-500">+{socialLinks.whatsapp}</a></li>
+                <li className="flex items-center gap-2"><a href={whatsappFooterLink} target="_blank" rel="noreferrer" className="text-xs text-brand-500 hover:text-brand-400">WhatsApp</a></li>
                 <li><Link to="/portal" className="text-xs font-bold uppercase tracking-wider text-brand-500 hover:text-brand-400">Client Portal</Link></li>
-                <li><Link to="/admin" className="text-xs font-bold uppercase tracking-wider text-brand-500 hover:text-brand-400">Admin</Link></li>
               </ul>
             </div>
           </div>
