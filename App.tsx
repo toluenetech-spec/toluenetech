@@ -9,32 +9,33 @@ import { ThemeProvider } from './context/ThemeContext';
 import ErrorBoundary from './components/ErrorBoundary';
 import Layout from './components/Layout';
 import Home from './pages/Home';
-import About from './pages/About';
-import Services from './pages/Services';
-import ServiceDetail from './pages/ServiceDetail';
-import Solutions from './pages/Solutions';
-import Portfolio from './pages/Portfolio';
-import ProjectDetail from './pages/ProjectDetail';
-import Process from './pages/Process';
-import Technology from './pages/Technology';
-import Pricing from './pages/Pricing';
-import Testimonials from './pages/Testimonials';
-import FAQ from './pages/FAQ';
-import Products from './pages/Products';
-import Labs from './pages/Labs';
-import Insights from './pages/Insights';
-import InsightDetail from './pages/InsightDetail';
-import Downloads from './pages/Downloads';
-import Contact from './pages/Contact';
-import StartProject from './pages/StartProject';
-import Estimate from './pages/Estimate';
 import NotFound from './pages/NotFound';
 import PageLoader from './components/PageLoader';
 import ToleshWidget from './components/ToleshWidget';
 
-// Code-split heavy surfaces: Admin, Portal, and AI Lab pull large deps
-// (recharts, markdown renderers, lucide icon sets) that aren't needed for the
-// public marketing site.
+// Code-split every non-home route to shrink the initial JS bundle.
+// Admin/Portal/AILab pull heavy deps (recharts, markdown, large icon sets);
+// marketing subpages are small individually but add 200+ KB of unused JS on
+// first paint when bundled together.
+const About = lazy(() => import('./pages/About'));
+const Services = lazy(() => import('./pages/Services'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const Solutions = lazy(() => import('./pages/Solutions'));
+const Portfolio = lazy(() => import('./pages/Portfolio'));
+const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
+const Process = lazy(() => import('./pages/Process'));
+const Technology = lazy(() => import('./pages/Technology'));
+const Pricing = lazy(() => import('./pages/Pricing'));
+const Testimonials = lazy(() => import('./pages/Testimonials'));
+const FAQ = lazy(() => import('./pages/FAQ'));
+const Products = lazy(() => import('./pages/Products'));
+const Labs = lazy(() => import('./pages/Labs'));
+const Insights = lazy(() => import('./pages/Insights'));
+const InsightDetail = lazy(() => import('./pages/InsightDetail'));
+const Downloads = lazy(() => import('./pages/Downloads'));
+const Contact = lazy(() => import('./pages/Contact'));
+const StartProject = lazy(() => import('./pages/StartProject'));
+const Estimate = lazy(() => import('./pages/Estimate'));
 const Admin = lazy(() => import('./pages/Admin'));
 const AILab = lazy(() => import('./pages/AILab'));
 const PortalLogin = lazy(() => import('./pages/portal/Login').then(m => ({ default: m.default })));
@@ -90,26 +91,26 @@ const SiteRoutes: React.FC = () => {
         <React.Fragment key={location.pathname.startsWith('/admin') ? 'admin' : 'site'}>
           <Routes location={location}>
           <Route path="/" element={<Layout><PageTransition><Home /></PageTransition></Layout>} />
-          <Route path="/about" element={<Layout><PageTransition><About /></PageTransition></Layout>} />
-          <Route path="/process" element={<Layout><PageTransition><Process /></PageTransition></Layout>} />
-          <Route path="/technology" element={<Layout><PageTransition><Technology /></PageTransition></Layout>} />
-          <Route path="/services" element={<Layout><PageTransition><Services /></PageTransition></Layout>} />
-          <Route path="/services/:slug" element={<Layout><PageTransition><ServiceDetail /></PageTransition></Layout>} />
-          <Route path="/solutions" element={<Layout><PageTransition><Solutions /></PageTransition></Layout>} />
-          <Route path="/portfolio" element={<Layout><PageTransition><Portfolio /></PageTransition></Layout>} />
-          <Route path="/project/:id" element={<Layout><PageTransition><ProjectDetail /></PageTransition></Layout>} />
-          <Route path="/products" element={<Layout><PageTransition><Products /></PageTransition></Layout>} />
-          <Route path="/labs" element={<Layout><PageTransition><Labs /></PageTransition></Layout>} />
+          <Route path="/about" element={<Layout><PageTransition><Chunk><About /></Chunk></PageTransition></Layout>} />
+          <Route path="/process" element={<Layout><PageTransition><Chunk><Process /></Chunk></PageTransition></Layout>} />
+          <Route path="/technology" element={<Layout><PageTransition><Chunk><Technology /></Chunk></PageTransition></Layout>} />
+          <Route path="/services" element={<Layout><PageTransition><Chunk><Services /></Chunk></PageTransition></Layout>} />
+          <Route path="/services/:slug" element={<Layout><PageTransition><Chunk><ServiceDetail /></Chunk></PageTransition></Layout>} />
+          <Route path="/solutions" element={<Layout><PageTransition><Chunk><Solutions /></Chunk></PageTransition></Layout>} />
+          <Route path="/portfolio" element={<Layout><PageTransition><Chunk><Portfolio /></Chunk></PageTransition></Layout>} />
+          <Route path="/project/:id" element={<Layout><PageTransition><Chunk><ProjectDetail /></Chunk></PageTransition></Layout>} />
+          <Route path="/products" element={<Layout><PageTransition><Chunk><Products /></Chunk></PageTransition></Layout>} />
+          <Route path="/labs" element={<Layout><PageTransition><Chunk><Labs /></Chunk></PageTransition></Layout>} />
           <Route path="/ai-lab" element={<Layout><PageTransition><Chunk><AILab /></Chunk></PageTransition></Layout>} />
-          <Route path="/testimonials" element={<Layout><PageTransition><Testimonials /></PageTransition></Layout>} />
-          <Route path="/pricing" element={<Layout><PageTransition><Pricing /></PageTransition></Layout>} />
-          <Route path="/faq" element={<Layout><PageTransition><FAQ /></PageTransition></Layout>} />
-          <Route path="/insights" element={<Layout><PageTransition><Insights /></PageTransition></Layout>} />
-          <Route path="/insights/:slug" element={<Layout><PageTransition><InsightDetail /></PageTransition></Layout>} />
-          <Route path="/estimate" element={<Layout><PageTransition><Estimate /></PageTransition></Layout>} />
-          <Route path="/start-project" element={<Layout><PageTransition><StartProject /></PageTransition></Layout>} />
-          <Route path="/downloads" element={<Layout><PageTransition><Downloads /></PageTransition></Layout>} />
-          <Route path="/contact" element={<Layout><PageTransition><Contact /></PageTransition></Layout>} />
+          <Route path="/testimonials" element={<Layout><PageTransition><Chunk><Testimonials /></Chunk></PageTransition></Layout>} />
+          <Route path="/pricing" element={<Layout><PageTransition><Chunk><Pricing /></Chunk></PageTransition></Layout>} />
+          <Route path="/faq" element={<Layout><PageTransition><Chunk><FAQ /></Chunk></PageTransition></Layout>} />
+          <Route path="/insights" element={<Layout><PageTransition><Chunk><Insights /></Chunk></PageTransition></Layout>} />
+          <Route path="/insights/:slug" element={<Layout><PageTransition><Chunk><InsightDetail /></Chunk></PageTransition></Layout>} />
+          <Route path="/estimate" element={<Layout><PageTransition><Chunk><Estimate /></Chunk></PageTransition></Layout>} />
+          <Route path="/start-project" element={<Layout><PageTransition><Chunk><StartProject /></Chunk></PageTransition></Layout>} />
+          <Route path="/downloads" element={<Layout><PageTransition><Chunk><Downloads /></Chunk></PageTransition></Layout>} />
+          <Route path="/contact" element={<Layout><PageTransition><Chunk><Contact /></Chunk></PageTransition></Layout>} />
 
           {/* Admin (catch-all splat so inner routes see full /admin/... paths) */}
           <Route path="/admin/*" element={<Chunk><Admin /></Chunk>} />

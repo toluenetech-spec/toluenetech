@@ -27,7 +27,7 @@ const Home: React.FC = () => {
       {/* HERO */}
       <section className="relative overflow-hidden border-b border-slate-200 dark:border-slate-800">
         <div className="tt-grid-bg" />
-        <div className="relative z-10 mx-auto max-w-5xl px-6 pb-20 pt-20 md:pb-28 md:pt-28">
+        <div className="relative z-10 mx-auto max-w-6xl px-6 pb-20 pt-20 md:pb-28 md:pt-28">
           <Reveal>
             <div className="mb-8 flex">
               <AvailabilityBadge />
@@ -118,7 +118,7 @@ const Home: React.FC = () => {
                     </p>
                   </div>
                   <span className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 group-hover:gap-2.5 dark:text-blue-300">
-                    Open AI Lab <ArrowUpRight className="h-4 w-4" />
+                    Open AI Lab <ArrowRight className="h-4 w-4" />
                   </span>
                 </Link>
               </StaggerItem>

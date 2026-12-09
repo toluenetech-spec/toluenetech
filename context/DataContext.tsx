@@ -5,12 +5,22 @@ import {
   Lead, Client, ClientProject, Milestone, ProjectFile, ProjectMessage,
   SiteSettings, Tool,
 } from '../types';
-import { db, storage } from '../firebase';
-import {
-  collection, getDocs, doc, setDoc, deleteDoc, updateDoc, onSnapshot,
-} from 'firebase/firestore';
-import { ref, uploadBytes, getDownloadURL } from 'firebase/storage';
 import { Globe, Layout, PenTool, Video, Code, Layers, Smartphone, BrainCircuit } from 'lucide-react';
+
+// Firebase is dynamically imported on first admin write — it adds ~220 KB
+// gzipped that public marketing visitors never use.
+let _db: any = null;
+let _storage: any = null;
+async function firebaseReady() {
+  if (_db) return { db: _db, storage: _storage };
+  const [{ db, storage }, firestore, fbStorage] = await Promise.all([
+    import('../firebase'),
+    import('firebase/firestore'),
+    import('firebase/storage'),
+  ]);
+  _db = db; _storage = storage;
+  return { db, storage, ...firestore, ...fbStorage };
+}
 
 // Re-exported for backward compatibility with older imports
 export type { FounderNote, SiteNotification } from '../types';
@@ -263,19 +273,20 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return fallback;
   };
 
-  // Firebase write shims remain for any residual writes; they are safe no-ops
-  // when Firestore is unreachable. Leads no longer dual-write to Firebase.
+  // Firebase write shims — dynamically loaded so they don't bloat the
+  // public-site bundle. Safe no-ops if init fails.
   const saveDoc = async (coll: string, id: string, data: any) => {
-    try { await setDoc(doc(db, coll, id), data); } catch { /* no-op during transition */ }
+    try { const { db, setDoc, doc } = await firebaseReady() as any; await setDoc(doc(db, coll, id), data); } catch { /* no-op */ }
   };
   const updateDocById = async (coll: string, id: string, data: any) => {
-    try { await updateDoc(doc(db, coll, id), data); } catch { /* no-op */ }
+    try { const { db, updateDoc, doc } = await firebaseReady() as any; await updateDoc(doc(db, coll, id), data); } catch { /* no-op */ }
   };
   const deleteDocById = async (coll: string, id: string) => {
-    try { await deleteDoc(doc(db, coll, id)); } catch { /* no-op */ }
+    try { const { db, deleteDoc, doc } = await firebaseReady() as any; await deleteDoc(doc(db, coll, id)); } catch { /* no-op */ }
   };
 
   const uploadToStorage = async (file: File, path: string): Promise<string> => {
+    const { storage, ref, uploadBytes, getDownloadURL } = await firebaseReady() as any;
     const storageRef = ref(storage, path);
     const snap = await uploadBytes(storageRef, file);
     return await getDownloadURL(snap.ref);
@@ -438,7 +449,7 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const getService = useCallback((slug: string) => services.find(s => s.slug === slug), [services]);
 
   const updateSettingsField = async (field: string, value: any) => {
-    await setDoc(doc(db, 'settings', 'global'), { [field]: value }, { merge: true });
+    try { const { db, setDoc, doc } = await firebaseReady() as any; await setDoc(doc(db, 'settings', 'global'), { [field]: value }, { merge: true }); } catch { /* no-op */ }
   };
 
   const addToLibrary = async (fileOrUrl: File | string, altText?: string): Promise<string> => {
