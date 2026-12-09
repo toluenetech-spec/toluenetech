@@ -1,6 +1,6 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/((?!assets/).*)", "destination": "/index.html", "check": true }
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ]
 }
