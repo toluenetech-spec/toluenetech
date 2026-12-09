@@ -60,7 +60,7 @@ const ProjectDetail: React.FC = () => {
                        href={project.liveUrl}
                        target="_blank"
                        rel="noreferrer"
-                       className="inline-flex items-center gap-2 bg-slate-900 dark:bg-brand-600 text-white px-6 py-3 rounded-lg font-bold hover:bg-slate-800 dark:hover:bg-brand-500 transition-colors shadow-lg hover:-translate-y-1 transform"
+                       className="tt-btn tt-btn-primary px-6 py-3 shadow-lg"
                    >
                        View Live Project <ExternalLink className="h-4 w-4" />
                    </a>
@@ -70,7 +70,7 @@ const ProjectDetail: React.FC = () => {
                        href={project.githubUrl}
                        target="_blank"
                        rel="noreferrer"
-                       className="inline-flex items-center gap-2 tt-glass text-slate-900 dark:text-white px-6 py-3 rounded-lg font-bold hover:border-brand-400/40 transition-colors shadow-sm hover:-translate-y-1 transform"
+                       className="tt-btn tt-btn-ghost px-6 py-3 shadow-sm"
                    >
                        <Github className="h-4 w-4" /> View on GitHub
                    </a>
@@ -166,7 +166,7 @@ const ProjectDetail: React.FC = () => {
                     </h3>
                     <Link
                        to={`/contact?service=${encodeURIComponent(categoryLabel)}`}
-                       className="inline-flex items-center gap-2 bg-brand-600 text-white px-8 py-4 rounded-lg font-bold hover:bg-brand-700 transition-colors shadow-lg hover:-translate-y-1 transform"
+                       className="tt-btn tt-btn-primary px-8 py-4 shadow-lg text-base"
                     >
                          Start a Similar Project <ArrowRight className="h-5 w-5" />
                     </Link>

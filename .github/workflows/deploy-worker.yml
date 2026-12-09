@@ -51,6 +51,15 @@ jobs:
           if [ -z "$PUBLIC_MODEL" ] && [ "${{ secrets.AI_PROVIDER }}" = "dahl" ]; then PUBLIC_MODEL="deepseek-ai/DeepSeek-V3-Flash"; fi
           if [ -n "$PUBLIC_MODEL" ]; then echo "$PUBLIC_MODEL" | npx wrangler secret put AI_MODEL_PUBLIC --config server/wrangler.toml; fi
 
+      - name: Upload ADMIN_PASSWORD secret (if provided)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: "5ba6343e7dbce7708785cffe6d9e55ae"
+        run: |
+          if [ -n "${{ secrets.ADMIN_PASSWORD }}" ]; then
+            echo "${{ secrets.ADMIN_PASSWORD }}" | npx wrangler secret put ADMIN_PASSWORD --config server/wrangler.toml
+          fi
+
       - name: Deploy to Cloudflare Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

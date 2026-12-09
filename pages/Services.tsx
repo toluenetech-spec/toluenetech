@@ -107,7 +107,7 @@ const Services: React.FC = () => {
             <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 to="/contact"
-                className="inline-flex items-center gap-2 bg-slate-900 dark:bg-brand-600 text-white px-8 py-3 rounded-lg font-bold hover:bg-slate-800 dark:hover:bg-brand-500 transition-colors shadow-lg hover:shadow-xl hover:-translate-y-1 transform"
+                className="tt-btn tt-btn-primary px-8 py-3 shadow-lg"
               >
                 Start a Project <ArrowRight className="h-4 w-4" />
               </Link>

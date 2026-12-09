@@ -236,8 +236,10 @@ button[class*="bg-gradient-to-r"]:not([class*="px-"]):not([class*="py-"]) {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   padding: 0.7rem 1.2rem; border-radius: var(--radius-md);
   font-size: 0.9rem; font-weight: 600; line-height: 1;
-  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
   cursor: pointer; border: 1px solid transparent; white-space: nowrap;
+  -webkit-font-smoothing: antialiased;
+  text-decoration: none !important;
 }
 /* ============================================================
    BUTTONS — rock-solid visible-forever rules
@@ -261,41 +263,59 @@ button[class*="tt-btn"] {
 [class*="bg-gradient-to-r from-brand-600 to-brand-400"],
 [class*="bg-gradient-to-br from-brand-500 to-brand-400"],
 a[class*="from-brand-600 to-brand-400"],
-button[class*="from-brand-600 to-brand-400"] {
+button[class*="from-brand-600 to-brand-400"],
+/* Defensive: any anchor/button pairing dark slate/brand bg with white text
+   must render white text — guards against a{color:inherit} cascade
+   winning in some WebKit browsers (Magnetite, old Safari). */
+a.bg-slate-900, a[class*="bg-slate-900"],
+a.bg-brand-600, a[class*="bg-brand-600"],
+button.bg-slate-900, button[class*="bg-slate-900"],
+button.bg-brand-600, button[class*="bg-brand-600"] {
   background: #0b1220 !important;
   color: #fff !important;
   border: 1px solid #0b1220 !important;
   background-image: none !important;
-  box-shadow: none !important;
+  -webkit-text-fill-color: #fff !important;
   transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease !important;
 }
 .tt-btn-primary:hover,
 [class*="bg-gradient-to-r from-brand-600 to-brand-400"]:hover,
 [class*="bg-gradient-to-br from-brand-500 to-brand-400"]:hover,
 a[class*="from-brand-600 to-brand-400"]:hover,
-button[class*="from-brand-600 to-brand-400"]:hover {
+button[class*="from-brand-600 to-brand-400"]:hover,
+a[class*="bg-slate-900"]:hover, a[class*="bg-brand-600"]:hover,
+button[class*="bg-slate-900"]:hover, button[class*="bg-brand-600"]:hover {
   background: #000 !important;
   color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
   border-color: #000 !important;
 }
+/* Full-width button variant */
+.tt-btn.w-full, .w-full.tt-btn { width: 100%; }
 
 /* --- Dark mode primary: white bg + black text; hover inverts --- */
 .dark .tt-btn-primary,
 .dark [class*="bg-gradient-to-r from-brand-600 to-brand-400"],
 .dark [class*="bg-gradient-to-br from-brand-500 to-brand-400"],
 .dark a[class*="from-brand-600 to-brand-400"],
-.dark button[class*="from-brand-600 to-brand-400"] {
+.dark button[class*="from-brand-600 to-brand-400"],
+.dark a[class*="bg-brand-600"], .dark button[class*="bg-brand-600"],
+.dark a[class*="bg-slate-900"], .dark button[class*="bg-slate-900"] {
   background: #fff !important;
   color: #0b1220 !important;
+  -webkit-text-fill-color: #0b1220 !important;
   border-color: #fff !important;
 }
 .dark .tt-btn-primary:hover,
 .dark [class*="bg-gradient-to-r from-brand-600 to-brand-400"]:hover,
 .dark [class*="bg-gradient-to-br from-brand-500 to-brand-400"]:hover,
 .dark a[class*="from-brand-600 to-brand-400"]:hover,
-.dark button[class*="from-brand-600 to-brand-400"]:hover {
+.dark button[class*="from-brand-600 to-brand-400"]:hover,
+.dark a[class*="bg-brand-600"]:hover, .dark button[class*="bg-brand-600"]:hover,
+.dark a[class*="bg-slate-900"]:hover, .dark button[class*="bg-slate-900"]:hover {
   background: #0b1220 !important;
   color: #fff !important;
+  -webkit-text-fill-color: #fff !important;
   border-color: #0b1220 !important;
 }
 

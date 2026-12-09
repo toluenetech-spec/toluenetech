@@ -119,11 +119,7 @@ const Downloads: React.FC = () => {
               </div>
               <button 
                  onClick={() => handleDownload(doc.downloadUrl, doc.title)}
-                 className={`flex items-center gap-2 px-6 py-3 rounded-lg font-medium transition-colors shrink-0 shadow-sm
-                 ${doc.highlight 
-                    ? 'bg-brand-600 hover:bg-brand-700 text-white' 
-                    : 'bg-slate-900 dark:bg-slate-700 hover:bg-slate-800 dark:hover:bg-slate-600 text-white'
-                 }`}>
+                 className="tt-btn tt-btn-primary px-6 py-3 shadow-sm shrink-0">
                 <Download className="h-4 w-4" /> Download
               </button>
             </div>

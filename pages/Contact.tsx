@@ -289,7 +289,8 @@ const Contact: React.FC = () => {
 
                 <button
                   type="submit"
-                  className="w-full bg-slate-900 dark:bg-brand-600 text-white font-bold py-3 rounded-lg hover:bg-slate-800 dark:hover:bg-brand-500 transition-all shadow-lg hover:-translate-y-1 transform"
+                  className="tt-btn tt-btn-primary w-full py-3 shadow-lg text-base"
+                  style={{ justifyContent: 'center' }}
                 >
                   Send Message
                 </button>
