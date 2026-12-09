@@ -123,10 +123,12 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const whatsappFooterLink = `https://wa.me/${socialLinks.whatsapp}?text=${whatsappFooterMsg}`;
 
   const socialList = [
-    { key: 'facebook', href: socialLinks.facebook, Icon: Facebook },
-    { key: 'twitter', href: socialLinks.twitter, Icon: Twitter },
-    { key: 'instagram', href: socialLinks.instagram, Icon: Instagram },
-    { key: 'linkedin', href: socialLinks.linkedin, Icon: Linkedin },
+    { key: 'Instagram', href: socialLinks.instagram, Icon: Instagram },
+    { key: 'LinkedIn', href: socialLinks.linkedin, Icon: Linkedin },
+    { key: 'Twitter', href: socialLinks.twitter, Icon: Twitter },
+    { key: 'Facebook', href: socialLinks.facebook, Icon: Facebook },
+    { key: 'Email', href: `mailto:${socialLinks.email}`, Icon: Mail },
+    { key: 'WhatsApp', href: whatsappFooterLink, Icon: MessageCircle },
   ].filter(s => s.href);
 
   return (
@@ -142,12 +144,12 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
       {/* Header */}
       <header className={`fixed z-50 w-full transition-all duration-500 ${isScrolled ? 'py-2' : 'py-4'}`}>
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-6xl px-6">
           <div className={`flex items-center justify-between rounded-2xl px-4 transition-all duration-500 ${isScrolled ? 'tt-glass py-2.5 shadow-card' : 'py-2'}`}>
             <Link to="/" className="group flex items-center gap-2.5">
               <Logo className="h-9 w-auto transition-transform duration-300 group-hover:scale-110" />
               <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-white">
-                Toluene<span className="tt-gradient-text">Tech</span>
+                Toluene <span className="tt-gradient-text">Tech</span>
               </span>
             </Link>
 
@@ -185,13 +187,13 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
 
               <span className="ml-1">
                 <GlowButton to="/start-project" onClick={() => setIsMenuOpen(false)}>
-                  Start Project <ArrowUpRight className="h-4 w-4" />
+                  Start a Project <ArrowUpRight className="h-4 w-4" />
                 </GlowButton>
               </span>
             </nav>
 
             <div className="flex items-center gap-2 md:hidden">
-              <button onClick={toggleTheme} className="rounded-full p-2 text-slate-600 dark:text-slate-300">
+              <button onClick={toggleTheme} aria-label="Toggle Dark Mode" className="rounded-full p-2 text-slate-600 dark:text-slate-300">
                 {theme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
               </button>
               <button aria-label={isMenuOpen ? 'Close menu' : 'Open menu'} className="rounded-full p-2 text-slate-600 dark:text-slate-300" onClick={() => setIsMenuOpen(!isMenuOpen)}>
@@ -253,11 +255,11 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
       {/* Footer */}
       <footer className="relative z-10 mt-24 overflow-hidden border-t border-slate-200 bg-slate-50 dark:border-white/5 dark:bg-ink-900">
         <div className="pointer-events-none absolute -top-24 left-1/2 h-72 w-[40rem] -translate-x-1/2 rounded-full bg-brand-500/10 blur-3xl" />
-        <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+        <div className="relative mx-auto max-w-6xl px-6 py-16">
           {/* CTA */}
           <div className="tt-glass mb-16 grid gap-6 rounded-3xl p-8 md:grid-cols-[1fr_auto] md:items-center">
             <div>
-              <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white">Have an idea? Start a project.</h3>
+              <h3 className="font-display text-2xl font-bold text-slate-900 dark:text-white">Have an idea? Start a Project.</h3>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
                 Tell us what you're building — websites, apps, brand design or AI-powered products. We reply within one business day.
               </p>
@@ -273,7 +275,7 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <div className="col-span-2 space-y-4">
               <div className="flex items-center gap-2 text-white">
                 <Logo className="h-8 w-auto" />
-                <span className="font-display text-lg font-bold text-slate-900 dark:text-white">Toluene<span className="tt-gradient-text">Tech</span></span>
+                <span className="font-display text-lg font-bold text-slate-900 dark:text-white">Toluene <span className="tt-gradient-text">Tech</span></span>
               </div>
               <p className="text-sm leading-relaxed text-slate-500 dark:text-slate-400">
                 Digital products, design, development, AI and automation — built for ambitious businesses.
@@ -329,6 +331,8 @@ const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
             <div className="flex items-center gap-4 text-xs">
               <Link to="/contact" className="hover:text-brand-500">Contact</Link>
               <Link to="/faq" className="hover:text-brand-500">FAQ</Link>
+              <Link to="/privacy" className="hover:text-brand-500">Privacy</Link>
+              <Link to="/terms" className="hover:text-brand-500">Terms</Link>
               <span className="text-brand-500/70">Web • Apps • AI • Design</span>
             </div>
           </div>

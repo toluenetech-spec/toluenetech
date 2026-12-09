@@ -4,5 +4,4 @@ Disallow: /admin
 Disallow: /portal
 Disallow: /admin/
 Disallow: /portal/
-
 Sitemap: https://toluenetech.name.ng/sitemap.xml

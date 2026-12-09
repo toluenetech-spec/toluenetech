@@ -21,9 +21,19 @@ export const SectionHeading: React.FC<{ title: string; subtitle?: string; align?
   </Reveal>
 );
 
+// Extract the first sentence (up to ~140 chars) as the card summary — avoids clamping a paragraph mid-word.
+function cardSummary(text: string): string {
+  if (!text) return '';
+  const cleaned = text.replace(/\s+/g, ' ').trim();
+  const m = cleaned.match(/^(.{20,140}?[.!?])\s/);
+  if (m) return m[1];
+  return cleaned.length > 140 ? cleaned.slice(0, 137).trimEnd() + '…' : cleaned;
+}
+
 // Project Card
 export const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
   const detailHref = project.slug ? `/project/${project.slug}` : `/project/${project.id}`;
+  const summary = cardSummary(project.shortDescription || (project as any).description || '');
   return (
     <TiltCard className="h-full">
       <Link
@@ -71,8 +81,8 @@ export const ProjectCard: React.FC<{ project: Project }> = ({ project }) => {
           <h3 className="mb-2 font-display text-xl font-bold text-slate-900 transition-colors group-hover:text-brand-500 dark:text-white">
             {project.title}
           </h3>
-          <p className="mb-5 line-clamp-2 flex-grow text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            {project.shortDescription}
+          <p className="mb-5 flex-grow text-[15px] leading-relaxed text-slate-600 dark:text-slate-400">
+            {summary}
           </p>
           <div className="mt-auto flex flex-wrap gap-2">
             {(project.tools || []).slice(0, 3).map((tool: string) => (

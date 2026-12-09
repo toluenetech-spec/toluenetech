@@ -4,8 +4,8 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Sora', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   --color-brand-50:  #eef6ff;
@@ -116,7 +116,9 @@ h1, h2, h3, h4 { text-wrap: balance; }
 p { text-wrap: pretty; }
 body {
   margin: 0; overflow-x: hidden; background: var(--bg); color: var(--ink);
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
 img, svg, video { max-width: 100%; display: block; }
@@ -138,9 +140,15 @@ button { font-family: inherit; cursor: pointer; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
 /* Typography */
-.font-display { font-family: "Inter", ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; }
-h1, h2, h3, h4 { color: var(--ink); margin: 0; letter-spacing: -0.02em; }
+.font-display { font-family: 'Inter', ui-sans-serif, system-ui, sans-serif; letter-spacing: -0.02em; font-weight: 700; }
+h1, h2, h3, h4 { color: var(--ink); margin: 0; letter-spacing: -0.02em; font-weight: 700; }
+/* Ensure there's a visible gap between any h1/h2/h3 and the following paragraph */
+h1 + p, h2 + p, h3 + p { margin-top: 1.25rem !important; }
 p { color: var(--muted); margin: 0; line-height: 1.6; }
+/* Minimum readable size on any text */
+html { font-size: 16px; }
+small, .text-xs { font-size: 0.8125rem !important; line-height: 1.5; }
+.text-sm { font-size: 0.9375rem !important; }
 
 /* --- Generic surface overrides: strip gimmicks from legacy classes --- */
 /* Noise/grain/aurora/cursor glow — KILL */
@@ -378,7 +386,7 @@ button[class*="bg-gradient-to-r"]:not([class*="px-"]):not([class*="py-"]):hover 
 .tt-input, .tt-textarea {
   width: 100%; padding: 0.7rem 0.9rem;
   border: 1px solid var(--line-strong); border-radius: var(--radius-md);
-  background: var(--bg); color: var(--ink); font-size: 0.9rem; font-family: inherit;
+  background: var(--bg); color: var(--ink); font-size: 1rem; font-family: inherit;
   outline: none; transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 .tt-input:focus, .tt-textarea:focus { border-color: var(--brand-accent); box-shadow: 0 0 0 3px rgba(37,99,235,0.15); }
@@ -397,11 +405,18 @@ button[class*="bg-gradient-to-r"]:not([class*="px-"]):not([class*="py-"]):hover 
 /* Remove translate-y hovers */
 [class*="hover:-translate-y"]:hover { transform: none !important; }
 
-/* Mobile: 14px body floor, 44px tap-target minimum */
+/* Mobile: 16px body (prevents iOS input zoom), 44px tap-target minimum, 48px for social icon links */
 @media (max-width: 640px) {
-  html { font-size: 15px; }
+  html { font-size: 16px; }
+  body { font-size: 16px; }
   button, a[role="button"], .tt-btn { min-height: 44px; }
-  nav button[aria-label] { min-width: 44px; min-height: 44px; }
+  nav button[aria-label] { min-width: 48px; min-height: 48px; }
+  /* Social icon buttons in footer/contact */
+  footer a[aria-label], a[aria-label*="Instagram"], a[aria-label*="LinkedIn"], a[aria-label*="WhatsApp"], a[aria-label*="Twitter"], a[aria-label*="GitHub"], a[aria-label*="Email"] {
+    min-width: 44px; min-height: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  p, li, span, a { font-size: inherit; }
 }
 
 /* Custom selection */

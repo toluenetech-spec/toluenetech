@@ -36,6 +36,8 @@ const Downloads = lazy(() => import('./pages/Downloads'));
 const Contact = lazy(() => import('./pages/Contact'));
 const StartProject = lazy(() => import('./pages/StartProject'));
 const Estimate = lazy(() => import('./pages/Estimate'));
+const Privacy = lazy(() => import('./pages/Privacy'));
+const Terms = lazy(() => import('./pages/Terms'));
 const Admin = lazy(() => import('./pages/Admin'));
 const AILab = lazy(() => import('./pages/AILab'));
 const PortalLogin = lazy(() => import('./pages/portal/Login').then(m => ({ default: m.default })));
@@ -111,6 +113,8 @@ const SiteRoutes: React.FC = () => {
           <Route path="/start-project" element={<Layout><PageTransition><Chunk><StartProject /></Chunk></PageTransition></Layout>} />
           <Route path="/downloads" element={<Layout><PageTransition><Chunk><Downloads /></Chunk></PageTransition></Layout>} />
           <Route path="/contact" element={<Layout><PageTransition><Chunk><Contact /></Chunk></PageTransition></Layout>} />
+          <Route path="/privacy" element={<Layout><PageTransition><Chunk><Privacy /></Chunk></PageTransition></Layout>} />
+          <Route path="/terms" element={<Layout><PageTransition><Chunk><Terms /></Chunk></PageTransition></Layout>} />
 
           {/* Admin (catch-all splat so inner routes see full /admin/... paths) */}
           <Route path="/admin/*" element={<Chunk><Admin /></Chunk>} />

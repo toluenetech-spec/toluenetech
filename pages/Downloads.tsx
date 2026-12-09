@@ -1,133 +1,66 @@
-import React, { useState } from 'react';
-import { FileText, Download, Briefcase, AlertTriangle, MessageCircle, X } from 'lucide-react';
+import React from 'react';
+import { FileText, Briefcase, FileSpreadsheet } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { SectionHeading } from '../components/UI';
-import { useData } from '../context/DataContext';
 
 const Downloads: React.FC = () => {
-  const { brandProfileData, portfolioHighlightData, pricingGuideData, socialLinks } = useData();
-  const [errorModalOpen, setErrorModalOpen] = useState(false);
-  const [missingFileName, setMissingFileName] = useState("");
-
-  const documents = [
+  const resources = [
     {
-      title: 'Brand CV',
-      description: 'A complete overview of Toluene Tech — web, apps, design, video and AI services.',
-      size: brandProfileData ? 'Updated' : '2.4 MB',
-      type: 'PDF',
+      title: 'Brand Overview',
+      description: 'A concise overview of Toluene Tech — services, process, and recent work. Sent as a short PDF on request.',
       icon: Briefcase,
-      highlight: true,
-      downloadUrl: brandProfileData || '#' 
+      cta: 'Request by email',
+      to: '/contact?subject=Brand%20overview',
     },
     {
       title: 'Portfolio Highlights',
-      description: 'Curated selection of our best work across web, apps, design, video and AI projects.',
-      size: portfolioHighlightData ? 'Updated' : '12.8 MB',
-      type: 'PDF',
+      description: 'Curated selection of recent web, app, design, video and AI work with client outcomes.',
       icon: FileText,
-      highlight: false,
-      downloadUrl: portfolioHighlightData || '#'
+      cta: 'View portfolio',
+      to: '/portfolio',
     },
     {
-      title: 'Service Pricing Guide',
-      description: 'Transparent base pricing for our standard packages.',
-      size: pricingGuideData ? 'Updated' : '1.1 MB',
-      type: 'PDF',
-      icon: FileText,
-      highlight: false,
-      downloadUrl: pricingGuideData || '#'
-    }
+      title: 'Pricing Guide',
+      description: 'Transparent starting prices for standard packages — websites, apps, design retainers, and AI integrations.',
+      icon: FileSpreadsheet,
+      cta: 'See pricing',
+      to: '/pricing',
+    },
   ];
-
-  const handleDownload = (url: string, title: string) => {
-    if (url === '#') {
-        setMissingFileName(title);
-        setErrorModalOpen(true);
-        return;
-    }
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `${title.replace(/\s+/g, '_')}.pdf`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
-
-  const whatsappErrorMsg = encodeURIComponent(`Hello, I was trying to download the ${missingFileName} from your site but it wasn't available. Could you please send it to me?`);
-  const whatsappErrorLink = `https://wa.me/${socialLinks.whatsapp}?text=${whatsappErrorMsg}`;
 
   return (
     <div className="pt-12 pb-24 min-h-screen bg-slate-50 dark:bg-slate-950 transition-colors duration-300">
-        
-        {/* Error / Contact Admin Modal */}
-        {errorModalOpen && (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 animate-fade-in">
-                <div className="bg-white dark:bg-slate-800 rounded-xl shadow-2xl max-w-sm w-full p-6 text-center relative border-t-4 border-yellow-500">
-                    <button 
-                        onClick={() => setErrorModalOpen(false)} 
-                        className="absolute top-2 right-2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200"
-                    >
-                        <X className="h-5 w-5" />
-                    </button>
-                    <div className="w-14 h-14 bg-yellow-100 dark:bg-yellow-900/30 text-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <AlertTriangle className="h-8 w-8" />
-                    </div>
-                    <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">File Not Available</h3>
-                    <p className="text-slate-600 dark:text-slate-300 text-sm mb-6">
-                        The <strong>{missingFileName}</strong> has not been uploaded yet. Please contact the administrator to request it directly.
-                    </p>
-                    <div className="flex flex-col gap-3">
-                        <a 
-                            href={whatsappErrorLink} 
-                            target="_blank" 
-                            rel="noreferrer"
-                            className="w-full bg-green-500 text-white py-3 rounded-lg font-bold hover:bg-green-600 flex items-center justify-center gap-2 shadow-lg"
-                        >
-                            <MessageCircle className="h-5 w-5" /> Contact via WhatsApp
-                        </a>
-                        <button 
-                            onClick={() => setErrorModalOpen(false)} 
-                            className="w-full bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 py-2 rounded-lg font-medium hover:bg-slate-200 dark:hover:bg-slate-600"
-                        >
-                            Close
-                        </button>
-                    </div>
-                </div>
-            </div>
-        )}
-
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <SectionHeading title="Downloads" subtitle="Resources" />
-        
-        <div className="grid gap-6">
-          {documents.map((doc, idx) => (
-            <div 
-              key={idx} 
-              className={`p-6 rounded-xl shadow-sm border flex flex-col sm:flex-row items-center gap-6 transition-all duration-300 hover:shadow-lg animate-fade-in-up
-                ${doc.highlight 
-                  ? 'bg-brand-50 dark:bg-brand-900/20 border-brand-200 dark:border-brand-700 ring-1 ring-brand-100 dark:ring-brand-800' 
-                  : 'bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800'
-                }`}
-              style={{ animationDelay: `${idx * 0.1}s` }}
+        <SectionHeading title="Resources" subtitle="Downloads & guides" />
+        <p className="mt-4 max-w-2xl text-base text-slate-600 dark:text-slate-400">
+          We don't gate content behind email forms, but our branded PDFs (case studies, capability statement) are updated per-request so they stay current. Tell us what you need and we'll send it personally.
+        </p>
+
+        <div className="mt-10 grid gap-4">
+          {resources.map((res, idx) => (
+            <div
+              key={idx}
+              className="tt-glass flex flex-col items-start gap-4 rounded-xl p-6 transition-all hover:shadow-md sm:flex-row sm:items-center"
             >
-              <div className={`w-16 h-16 rounded-full flex items-center justify-center shrink-0 ${doc.highlight ? 'bg-brand-100 dark:bg-brand-800' : 'bg-slate-100 dark:bg-slate-800'}`}>
-                <doc.icon className={`h-8 w-8 ${doc.highlight ? 'text-brand-600 dark:text-brand-400' : 'text-slate-600 dark:text-slate-400'}`} />
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-500/10">
+                <res.icon className="h-6 w-6 text-brand-600 dark:text-brand-400" />
               </div>
-              <div className="flex-grow text-center sm:text-left">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">{doc.title} {doc.highlight && <span className="ml-2 inline-block bg-brand-600 text-white text-[10px] uppercase px-2 py-0.5 rounded-full align-middle">Recommended</span>}</h3>
-                <p className="text-slate-500 dark:text-slate-400 text-sm mb-1">{doc.description}</p>
-                <span className="text-xs text-slate-400 dark:text-slate-500 uppercase font-semibold">{doc.type} • {doc.size}</span>
+              <div className="flex-grow">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">{res.title}</h3>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{res.description}</p>
               </div>
-              <button 
-                 onClick={() => handleDownload(doc.downloadUrl, doc.title)}
-                 className="tt-btn tt-btn-primary px-6 py-3 shadow-sm shrink-0">
-                <Download className="h-4 w-4" /> Download
-              </button>
+              <Link
+                to={res.to}
+                className="tt-btn tt-btn-primary shrink-0"
+              >
+                {res.cta}
+              </Link>
             </div>
           ))}
         </div>
-        
-        <div className="mt-12 text-center text-slate-500 dark:text-slate-400 text-sm animate-fade-in">
-          <p>Need specific case studies? <a href="/contact" className="text-brand-600 dark:text-brand-400 hover:underline">Contact us</a> directly.</p>
+
+        <div className="mt-12 text-center text-sm text-slate-500 dark:text-slate-400">
+          <p>Need a specific case study or capability deck? <Link to="/contact" className="text-brand-600 dark:text-brand-400 hover:underline">Tell us what you're looking for</Link>.</p>
         </div>
       </div>
     </div>

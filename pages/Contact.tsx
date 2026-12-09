@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { Mail, Phone, MapPin, Send, MessageCircle, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 import { SectionHeading } from '../components/UI';
 import { useData } from '../context/DataContext';
@@ -296,7 +296,7 @@ const Contact: React.FC = () => {
                 </button>
 
                 <p className="text-xs text-slate-500 dark:text-slate-400 text-center">
-                  By submitting, you agree to be contacted about your enquiry. We never share your details.
+                  By submitting, you agree to be contacted about your enquiry. See our <Link to="/privacy" className="underline hover:text-brand-500">privacy policy</Link>.
                 </p>
               </form>
             )}
