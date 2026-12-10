@@ -58,14 +58,15 @@ export function cors(allowedList: string[]) {
     'X-TT-Client-Demo',
     'X-Request-Id',
   ].join(', ');
-  const exposeHeaders = ['X-Request-Id', 'X-RateLimit-RetryAfter'].join(', ');
+  const exposeHeaders = ['X-Request-Id', 'X-RateLimit-RetryAfter', 'Retry-After'].join(', ');
 
   return async (c: Context, next: Next) => {
     const origin = c.req.header('Origin') ?? '';
     const matched = matchOrigin(origin, allowedList);
 
     if (c.req.method === 'OPTIONS') {
-      if (!matched) return new Response(null, { status: 204 });
+      // D8: disallowed preflight → 403 (no CORS headers at all).
+      if (!matched) return new Response(null, { status: 403 });
       c.header('Access-Control-Allow-Origin', matched);
       c.header('Vary', 'Origin');
       c.header('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');

@@ -1,16 +1,28 @@
 /**
- * Very small in-memory rate limiter (per Worker isolate).
+ * Small in-memory rate limiter (per Worker isolate).
+ * D8: supports burst window + optional daily cap.
  */
 interface Bucket { hits: number[]; }
 const buckets = new Map<string, Bucket>();
 
-export function rateLimit(key: string, opts: { windowMs: number; max: number }): { ok: boolean; retryAfter: number } {
+export interface RateLimitOpts {
+  windowMs: number;
+  max: number;
+  dailyMax?: number;
+}
+
+export function rateLimit(key: string, opts: RateLimitOpts): { ok: boolean; retryAfter: number } {
   const now = Date.now();
   const b = buckets.get(key) ?? { hits: [] };
-  b.hits = b.hits.filter(t => now - t < opts.windowMs);
+  const maxAge = opts.dailyMax ? Math.max(opts.windowMs, 24*60*60*1000) : opts.windowMs;
+  b.hits = b.hits.filter(t => now - t < maxAge);
   if (b.hits.length >= opts.max) {
     const oldest = b.hits[0];
-    return { ok: false, retryAfter: Math.max(0, Math.ceil((opts.windowMs - (now - oldest)) / 1000)) };
+    return { ok: false, retryAfter: Math.max(1, Math.ceil((opts.windowMs - (now - oldest)) / 1000)) };
+  }
+  if (opts.dailyMax) {
+    const dayHits = b.hits.filter(t => now - t < 24*60*60*1000).length;
+    if (dayHits >= opts.dailyMax) return { ok: false, retryAfter: 60 };
   }
   b.hits.push(now);
   buckets.set(key, b);

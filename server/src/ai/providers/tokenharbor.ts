@@ -1,4 +1,4 @@
-import type { AIProvider, ChatCompletionInput, ChatCompletionOutput, ToolCall } from '../types';
+import type { AIProvider, ChatCompletionInput, ChatCompletionOutput, ChatMessage, ToolCall } from '../types';
 
 interface Options { apiKey: string; model?: string; baseUrl?: string }
 
@@ -51,8 +51,39 @@ export function createTokenHarborProvider({
     return res;
   }
 
+  async function* stream(messages: ChatMessage[], opts?: { model?: string; temperature?: number; maxTokens?: number; signal?: AbortSignal }): AsyncGenerator<string> {
+    const res = await doFetch({ messages, model: opts?.model, temperature: opts?.temperature ?? 0.4, maxTokens: opts?.maxTokens ?? 900, stream: true, signal: opts?.signal });
+    if (!res.body) throw new Error('TokenHarbor stream: no body');
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        let idx: number;
+        while ((idx = buf.indexOf('\n')) >= 0) {
+          const line = buf.slice(0, idx).trim();
+          buf = buf.slice(idx + 1);
+          if (!line.startsWith('data:')) continue;
+          const payload = line.slice(5).trim();
+          if (payload === '[DONE]') return;
+          try {
+            const json = JSON.parse(payload);
+            const delta = json?.choices?.[0]?.delta?.content;
+            if (typeof delta === 'string' && delta) yield delta;
+          } catch { /* ignore malformed frames */ }
+        }
+      }
+    } finally {
+      reader.releaseLock();
+    }
+  }
+
   return {
     name: `tokenharbor:${model}`,
+    stream,
     async chat(messages, opts) {
       const out = await this.complete({
         messages,

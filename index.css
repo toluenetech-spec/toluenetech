@@ -480,3 +480,72 @@ footer .text-slate-500 { color: var(--muted); }
 /* Dark-mode-safe admin error/warning banners (inline-styled) */
 .dark .adm-error-banner { background: rgba(239,68,68,0.10) !important; border-color: rgba(239,68,68,0.35) !important; color: #fca5a5 !important; }
 .dark .adm-warn-banner  { background: rgba(245,158,11,0.10) !important; border-color: rgba(245,158,11,0.35) !important; color: #fcd34d !important; }
+
+/* ==== Public/chat markdown scoping (tt-md) — D1 + D2 ==== */
+.tt-md { font-size: 0.94rem; line-height: 1.65; color: inherit; word-break: break-word; }
+.tt-md p { margin: 0.5rem 0; }
+.tt-md ul, .tt-md ol { margin: 0.55rem 0; padding-left: 1.45rem; }
+.tt-md li { margin: 0.2rem 0; }
+.tt-md h1, .tt-md h2, .tt-md h3, .tt-md h4 { color: inherit; }
+.tt-md h2 { font-size: 1.2rem; font-weight: 700; line-height: 1.3; margin: 1rem 0 0.4rem; letter-spacing: -0.01em; }
+.tt-md h3 { font-size: 1.02rem; font-weight: 600; line-height: 1.35; margin: 0.85rem 0 0.35rem; }
+.tt-md h4 { font-size: 0.94rem; font-weight: 600; margin: 0.7rem 0 0.3rem; }
+.tt-md-code {
+  background: rgba(127,127,127,0.16);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  border: 1px solid rgba(127,127,127,0.2);
+}
+.tt-md-pre { position: relative; margin: 0.7rem 0; }
+.tt-md-pre pre {
+  background: #0f172a; color: #e2e8f0;
+  padding: 1rem 1rem 0.9rem;
+  border-radius: var(--radius-md, 10px);
+  overflow-x: auto;
+  font-size: 0.83rem;
+  border: 1px solid rgba(255,255,255,0.06);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  margin: 0;
+}
+.dark .tt-md-pre pre { background: #0a0f1c; }
+.tt-md-pre pre code { background: none; padding: 0; border: none; color: inherit; font-size: inherit; font-family: inherit; }
+.tt-md-pre .tt-md-copy,
+.tt-md-pre .adm-copy-code {
+  position: absolute; top: 0.45rem; right: 0.5rem;
+  font-size: 0.7rem; color: #94a3b8;
+  background: rgba(255,255,255,0.08);
+  border: none; padding: 0.2rem 0.5rem; border-radius: 5px; cursor: pointer;
+  font-family: inherit;
+}
+.tt-md-pre .tt-md-copy:hover { color: #fff; background: rgba(255,255,255,0.16); }
+.tt-md-pre .tt-md-lang {
+  position: absolute; top: 0.5rem; left: 0.75rem;
+  font-size: 0.68rem; color: #64748b; text-transform: uppercase; letter-spacing: 0.08em;
+  pointer-events: none;
+}
+.tt-md blockquote {
+  border-left: 3px solid rgba(127,127,127,0.3);
+  padding-left: 0.9rem; color: var(--muted, #64748b);
+  margin: 0.6rem 0; font-style: italic;
+}
+.tt-md a { color: var(--brand-accent, #2563eb); text-decoration: underline; text-underline-offset: 2px; }
+.tt-md-table-wrap { overflow-x: auto; margin: 0.7rem 0; }
+.tt-md-table { border-collapse: collapse; width: 100%; font-size: 0.88rem; }
+.tt-md-table th, .tt-md-table td { border: 1px solid rgba(127,127,127,0.25); padding: 0.45rem 0.7rem; text-align: left; }
+.tt-md-table th { background: rgba(127,127,127,0.08); font-weight: 600; }
+.dark .tt-md-table th { background: rgba(255,255,255,0.05); }
+.dark .tt-md-table th, .dark .tt-md-table td { border-color: rgba(255,255,255,0.08); }
+.tt-md hr { border: none; border-top: 1px solid rgba(127,127,127,0.2); margin: 1rem 0; }
+
+/* Theme aliases for artifacts (D5) — map canonical names used by snippets
+   onto the site's existing tokens. */
+:root {
+  --surface: var(--bg-elevated, #ffffff);
+  --radius: var(--radius-lg, 14px);
+  --font: var(--font-sans, Inter, ui-sans-serif, system-ui, sans-serif);
+}
+.dark {
+  --surface: #111827;
+}

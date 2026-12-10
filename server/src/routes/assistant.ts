@@ -12,11 +12,12 @@ import type { Env } from '../env';
 const app = new Hono<{ Bindings: Env }>();
 
 const HISTORY_LIMIT = 10;
-const MAX_MSG = 1500;
+const MAX_MSG = 3000; // D8 client cap; server caps further below.
 
 function sanitize(v: unknown, max = MAX_MSG): string | null {
   if (typeof v !== 'string') return null;
-  const t = v.trim().slice(0, max).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
+  // D8: hard server cap 4000 chars regardless of input.
+  const t = v.trim().slice(0, Math.min(max, 4000)).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
   return t.length ? t : null;
 }
 function genAnonId(): string {
@@ -47,10 +48,13 @@ app.get('/session', async (c) => {
 app.post('/chat', async (c) => {
   const env = c.env as Env;
   const ip = clientIp(c.req.raw);
-  const rl = rateLimit(`chat:${ip}`, { windowMs: 60_000, max: 25 });
-  if (!rl.ok) return c.json({ error: 'Too many requests — please slow down a moment.' }, 429);
+  const anonHeader = typeof c.req.header('X-Anon-Id') === 'string' ? String(c.req.header('X-Anon-Id')).slice(0,64) : '';
+  // D8: 10 per 10min + 60/day per anon (or IP).
+  const rlKey = anonHeader ? `chat:a:${anonHeader}` : `chat:ip:${ip}`;
+  const rl = rateLimit(rlKey, { windowMs: 10*60*1000, max: anonHeader ? 15 : 10, dailyMax: 60 });
+  if (!rl.ok) { c.header('Retry-After', String(rl.retryAfter)); return c.json({ error: 'Too many requests — please slow down.' }, 429); }
 
-  let body: { message?: unknown; anonId?: unknown; name?: unknown; email?: unknown };
+  let body: { message?: unknown; anonId?: unknown; name?: unknown; email?: unknown; stream?: boolean };
   try { body = await c.req.json(); } catch { return c.json({ error: 'Invalid JSON' }, 400); }
 
   const message = sanitize(body.message);
@@ -118,6 +122,56 @@ app.post('/chat', async (c) => {
   let usedFallback = false;
   let toolCalls: any[] = [];
   let userError: string | null = null;
+
+  // D3: SSE streaming path when requested.
+  const wantStream = String(c.req.header('Accept') ?? '').includes('text/event-stream') || body?.stream === true;
+  if (wantStream) {
+    const { readable, writable } = new TransformStream();
+    const w = writable.getWriter(); const enc = new TextEncoder();
+    const send = (data: unknown) => w.write(enc.encode(`data: ${typeof data === 'string' ? data : JSON.stringify(data)}\n\n`));
+    c.header('Content-Type','text/event-stream; charset=utf-8');
+    c.header('Cache-Control','no-store');
+    c.header('Connection','keep-alive');
+    c.header('X-Accel-Buffering','no');
+    (async () => {
+      let full = '';
+      try {
+        const ai = getAI(env);
+        const surf = await resolveForSurface(env, 'public');
+        try {
+          const gen = ai.streamText({
+            messages,
+            model: surf.primary, fallbackModels: surf.fallbackChain.slice(1),
+            tier: classifyTier(message),
+            maxTokens: surf.maxTokens, timeoutMs: surf.timeoutMs,
+            label: 'public:stream',
+          }, { kind:'public', auth:null, db, env, ip, session:{ id: session.id, anonId, capturedLeadId: session.capturedLeadId, intent: session.intent }});
+          for await (const chunk of gen) { full += chunk; await send({ delta: chunk }); }
+        } catch (se) {
+          // Fallback to one-shot with tools.
+          try {
+            const handlers = buildHandlers({ kind:'public',auth:null,db,env,ip, session:{ id:session.id,anonId,capturedLeadId:session.capturedLeadId,intent:session.intent }});
+            const r = await ai.run({
+              messages, model:surf.primary, fallbackModels:surf.fallbackChain.slice(1),
+              tier: classifyTier(message), tools: PUBLIC_TOOLS, maxTurns:6, maxTokens:surf.maxTokens, timeoutMs:surf.timeoutMs, label:'public:fallback',
+            }, handlers, { kind:'public',auth:null,db,env,ip, session:{ id:session.id,anonId,capturedLeadId:session.capturedLeadId,intent:session.intent }});
+            full = r.content; model=r.model; usedFallback=r.usedFallback; toolCalls=r.toolCalls;
+            await send({ delta: r.content });
+          } catch (e2) {
+            await send({ error: 'Our AI is having a moment.' });
+          }
+        }
+        try {
+          await db.insert(schema.assistantMessages).values({ sessionId:session.id, role:'assistant', content: full });
+          await db.update(schema.assistantSessions).set({ lastMessageAt: new Date() }).where(eq(schema.assistantSessions.id, session.id));
+        } catch {}
+        await send({ done: true, anonId, model, usedFallback });
+        await w.close();
+      } catch (e) { try { await w.close(); } catch {} }
+    })();
+    return c.newResponse(readable);
+  }
+
   try {
     const ai = getAI(env);
     // Use public surface config (primary + fallback) from DB+env+defaults.

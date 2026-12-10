@@ -364,7 +364,52 @@ export function getAI(env: Env) {
     };
   }
 
-  return { run };
+  /**
+   * D3: Single-turn streaming text. Tries providers in fallback order; skips any
+   * without a .stream() method. Used for SSE routes where first-token latency
+   * matters more than tool-calling. Throws if every provider fails — caller can
+   * fall back to run().
+   */
+  async function* streamText(req: ChatRequest, ctx: ToolContext): AsyncGenerator<string, { model: string; usedFallback: boolean }> {
+    const primaryRaw = req.model ?? pickModel(env as any, req.tier ?? 'fast');
+    const primary = providerSafe(primaryRaw);
+    const chain = (req.fallbackModels && req.fallbackModels.length > 0)
+      ? [primary, ...req.fallbackModels.map(providerSafe)].filter((v, i, a) => a.indexOf(v) === i)
+      : fallbackChain(env as any, primary).map(providerSafe);
+    const label = req.label ?? ctx.kind;
+    let usedFallback = false;
+    for (let mi = 0; mi < chain.length; mi++) {
+      const modelId = chain[mi];
+      if (mi > 0) usedFallback = true;
+      const { provider } = makeProvider(modelId);
+      if (typeof provider.stream !== 'function') continue;
+      const ac = new AbortController();
+      const timeoutMs = req.timeoutMs ?? (req.tier === 'fast' ? 12_000 : 25_000);
+      const to = setTimeout(() => ac.abort(), timeoutMs);
+      try {
+        let anyChunk = false;
+        for await (const chunk of provider.stream(req.messages, {
+          model: modelId,
+          temperature: req.temperature ?? 0.4,
+          maxTokens: req.maxTokens ?? 900,
+          signal: ac.signal,
+        })) {
+          anyChunk = true;
+          yield chunk;
+        }
+        clearTimeout(to);
+        if (!anyChunk) continue;
+        return { model: modelId, usedFallback };
+      } catch (e) {
+        clearTimeout(to);
+        console.log(JSON.stringify({ ts: new Date().toISOString(), ai: label, event: 'stream_failed', model: modelId, attempt: mi+1, cause: String((e as Error)?.message ?? e).slice(0,200) }));
+        continue;
+      }
+    }
+    throw new Error('No streaming provider succeeded');
+  }
+
+  return { run, streamText };
 }
 
 function toErrorInfo(e: unknown, model?: string): AIErrorInfo {

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { CheckCircle, ArrowRight, ArrowLeft, Send } from 'lucide-react';
 import { PageHero } from '../components/Sections';
@@ -33,6 +33,17 @@ const StartProject: React.FC = () => {
   const [submitting, setSubmitting] = useState(false);
   const [reference, setReference] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  // D9: pre-fill description from AI Lab "Use this plan" action.
+  useEffect(() => {
+    try {
+      const brief = sessionStorage.getItem('tt_start_brief');
+      if (brief) {
+        setDescription(brief.slice(0, 4000));
+        sessionStorage.removeItem('tt_start_brief');
+      }
+    } catch {}
+  }, []);
 
   const totalSteps = 7;
   const canNext = useMemo(() => {
